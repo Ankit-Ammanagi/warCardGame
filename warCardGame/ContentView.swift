@@ -10,22 +10,56 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         ZStack{
-            Color(.black)
+            Color(.systemMint)
                 .ignoresSafeArea()
             
             VStack{
                 Image("testImage")
                     .resizable()
-                    .aspectRatio(contentMode: .fit)
+                    .aspectRatio(contentMode: .fill)
+                    .frame(height: 250)
                     .cornerRadius(20)
-                    .padding(10)
+                    .background(
+                        RoundedRectangle(cornerRadius: 20)
+                            .stroke(.black.opacity(0.5), lineWidth: 1)
+                    )
                 
-                Text("This is test Image")
-                    .foregroundColor(.white)
-                    .font(.largeTitle)
-                    .fontWeight(.heavy)
-                    .italic()
+                HStack{
+                    Text("Image")
+                        .font(.title)
+                        .fontWeight(.heavy)
+                    
+                    Spacer()
+                    
+                    VStack{
+                        HStack(spacing: 2){
+                            Image(systemName: "star.fill")
+                            Image(systemName: "star.fill")
+                            Image(systemName: "star.fill")
+                            Image(systemName: "star.fill")
+                            Image(systemName: "star.leadinghalf.filled")
+                        }
+                        .font(.caption)
+                     
+                        
+                        Text("reviews(178)")
+                            .font(.caption)
+                    }
+                    .foregroundColor(.orange)
+                }.padding(.bottom, 5)
+                
+                Text("This is test product do not buy it.This is test product do not buy it.This is test product do not buy it.This is test product do not buy it.This is test product do not buy it.")
+                    .font(.title3)
             }
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(.white)
+                    .shadow(color: .black.opacity(0.5),radius: 10)
+            )
+            .padding()
+            
+            .padding()
         }
     }
 }
